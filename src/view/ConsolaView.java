@@ -4,49 +4,51 @@ import java.util.Scanner;
 
 public class ConsolaView {
 
-    private final Scanner teclado = new Scanner(System.in);
-    public static final int INVALIDA = -1;
+    private Scanner sc = new Scanner(System.in);
 
     public void mostrarMenu(int libres, int capacidad) {
-        String borde = "=".repeat(48);
-        System.out.println(borde);
-        System.out.println("           P A R K F L O W");
-        System.out.println("    Control de ocupacion de parqueadero");
-        System.out.println(borde);
-        System.out.println();
-        System.out.println("Espacios libres: " + libres + " / " + capacidad);
-        System.out.println();
-        System.out.println("1. Registrar entrada");
-        System.out.println("2. Registrar salida");
-        System.out.println("3. Consultar ubicacion de una placa");
-        System.out.println("4. Consultar ocupacion");
-        System.out.println("5. Consultar movimientos");
-        System.out.println("0. Salir");
-        System.out.println();
-        System.out.println("-".repeat(48));
+        System.out.println("""
+                ================================================
+                           P A R K F L O W
+                    Control de ocupacion de parqueadero
+                ================================================
+                
+                Espacios libres: %d / %d
+                
+                1. Registrar entrada
+                2. Registrar salida
+                3. Consultar ubicacion de una placa
+                4. Consultar ocupacion
+                5. Consultar movimientos
+                0. Salir
+                
+                ------------------------------------------------""".formatted(libres, capacidad));
         System.out.print("Seleccione una opcion: ");
     }
 
     public int leerOpcion() {
-        String entrada = teclado.nextLine().trim();
-        if (entrada.isEmpty()) return INVALIDA;
-        if (!entrada.matches("\\d+")) return INVALIDA;
-        int opcion = Integer.parseInt(entrada);
-        if (opcion < 0 || opcion > 5) return INVALIDA;
-        return opcion;
+        try {
+            int opcion = Integer.parseInt(sc.nextLine().trim());
+            if (opcion >= 0 && opcion <= 5) {
+                return opcion;
+            }
+        } catch (NumberFormatException e) {
+            // Si se escribe letras o vacio, cae aca y devuelve -1
+        }
+        return -1;
     }
 
-    public void mostrarMensaje(String texto) {
-        System.out.println("\n" + texto + "\n");
+    public void mostrarMensaje(String msg) {
+        System.out.println("\n" + msg + "\n");
     }
 
-    public void mostrarError(String texto) {
-        System.out.println("\n[Error] " + texto + "\n");
+    public void mostrarError(String msg) {
+        System.out.println("\n[Error] " + msg + "\n");
     }
 
     public void esperarEnter() {
-        System.out.print("Presione ENTER para volver al menu...");
-        teclado.nextLine();
+        System.out.print("Presione ENTER para volver al menu");
+        sc.nextLine();
     }
 
     public void mostrarDespedida() {

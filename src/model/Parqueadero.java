@@ -1,8 +1,7 @@
 package model;
 
 public class Parqueadero {
-
-    private final int capacidad;
+    private int capacidad;
     private int espaciosLibres;
 
     public Parqueadero(int capacidad) {
