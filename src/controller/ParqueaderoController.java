@@ -18,7 +18,7 @@ public class ParqueaderoController {
 
         while (opcion != 0) {
             vista.mostrarMenu(modelo.getEspaciosLibres(), modelo.getCapacidad());
-            opcion = vista.leerOpcion();
+            opcion = Integer.parseInt(vista.leerEntrada());
 
             switch (opcion) {
                 case 1 -> vista.mostrarMensaje("> Registrar entrada (pendiente HU3)");

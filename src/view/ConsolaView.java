@@ -26,16 +26,8 @@ public class ConsolaView {
         System.out.print("Seleccione una opcion: ");
     }
 
-    public int leerOpcion() {
-        try {
-            int opcion = Integer.parseInt(sc.nextLine().trim());
-            if (opcion >= 0 && opcion <= 5) {
-                return opcion;
-            }
-        } catch (NumberFormatException e) {
-            // Si se escribe letras o vacio, cae aca y devuelve -1
-        }
-        return -1;
+    public String leerEntrada() {
+        return sc.nextLine().trim();
     }
 
     public void mostrarMensaje(String msg) {
