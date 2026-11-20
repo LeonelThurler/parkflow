@@ -26,8 +26,16 @@ public class ConsolaView {
         System.out.print("Seleccione una opcion: ");
     }
 
-    public String leerEntrada() {
-        return sc.nextLine().trim();
+    public int leerOpcion() {
+        try {
+            int opcion = Integer.parseInt(sc.nextLine().trim());
+            if (opcion >= 0 && opcion <= 5) {
+                return opcion;
+            }
+        } catch (NumberFormatException e) {
+            // entrada vacia o no numerica: se informa como opcion invalida
+        }
+        return -1;
     }
 
     public void mostrarMensaje(String msg) {
