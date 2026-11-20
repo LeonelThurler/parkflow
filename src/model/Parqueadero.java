@@ -20,10 +20,25 @@ public class Parqueadero {
             } else {
                 id = "P" + (i+1);
             }
+            espacios[i] = new Espacio(id);
         }
     }
 
+   public int contarEspaciosLibres() {
+        int libres = 0;
+        for (int i = 0; i < TOTAL_ESPACIOS ; i++) {
+           if (espacios[i].estaLibre()) {
+               libres++;
+           }
+       }
+        return libres;
+   }
+
     public Espacio[] getEspacios() {
         return espacios;
+    }
+
+    public ArrayList<Movimiento> getMovimientos() {
+        return movimientos;
     }
 }

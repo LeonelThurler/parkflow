@@ -6,5 +6,6 @@ public class Main {
         Parqueadero EstacionamientoJala = new Parqueadero();
 
         System.out.println("Espacios: " + EstacionamientoJala.getEspacios().length);
+        System.out.println("Espacios libres: " + EstacionamientoJala.contarEspaciosLibres());
     }
 }
