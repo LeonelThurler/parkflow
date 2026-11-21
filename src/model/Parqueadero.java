@@ -23,6 +23,22 @@ public class Parqueadero {
             espacios[i] = new Espacio(id);
         }
     }
+    public boolean registrarSalida(String codigoPlaca) {
+        if (codigoPlaca == null) {
+            return false;
+        }
+        String placaBuscada = codigoPlaca.trim().toUpperCase();
+
+        for (int i = 0; i < movimientos.size(); i++) {
+            Movimiento m = movimientos.get(i);
+            if (m.estaActivo() && m.getPlaca().toString().equalsIgnoreCase(placaBuscada)) {
+                m.registrarSalida();
+                m.getEspacio().liberar();
+                return true;
+            }
+        }
+        return false;
+    }
 
    public int contarEspaciosLibres() {
         int libres = 0;

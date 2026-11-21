@@ -54,6 +54,12 @@ public class Movimiento {
     }
 
     // La HU7 puede implementar aqui...
+    public void registrarSalida() {
+        if (activo) {
+            this.horaSalida = obtenerHoraActual();
+            this.activo = false;
+        }
+    }
 
     private  String obtenerHoraActual() {
         SimpleDateFormat formato = new SimpleDateFormat("HH:mm:ss");
