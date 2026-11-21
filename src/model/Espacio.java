@@ -25,4 +25,11 @@ public class Espacio {
     public boolean estaLibre() {
         return placaOcupante==null;
     }
+
+    public void ocupar(Placa placa){
+        if (placaOcupante != null) {
+            throw new IllegalArgumentException("El espacio "+id+" ya está ocupado");
+        }
+        placaOcupante = placa;
+    }
 }
