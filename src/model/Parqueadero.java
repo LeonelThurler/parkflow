@@ -41,4 +41,17 @@ public class Parqueadero {
     public ArrayList<Movimiento> getMovimientos() {
         return movimientos;
     }
+    public void validarEntradaNoDuplicada(Placa placa) {
+        for (Movimiento movimiento : movimientos) {
+            if (movimiento.estaActivo()
+                    && movimiento.getPlaca().esIgualA(placa)) {
+
+                throw new ParqueaderoException(
+                        "La placa " + placa.getValor()
+                                + " ya está estacionada en el espacio "
+                                + movimiento.getEspacio().getId() + "."
+                );
+            }
+        }
+    }
 }
