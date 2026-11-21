@@ -5,12 +5,21 @@ public class Placa {
 
     public Placa(String texto) {
         if (texto == null || texto.trim().isEmpty()) {
-            throw new IllegalArgumentException("La placa no puede estar vacía.");
+            throw new IllegalArgumentException(
+                    "La placa no puede estar vacía."
+            );
         }
-        // De la HU4 puede agregar aquí la validación del formato...
-        this.valor = texto.trim().toUpperCase();
-    }
 
+        String normalizada = texto.trim().toUpperCase(java.util.Locale.ROOT);
+
+        if (!normalizada.matches("[A-Z]{3}-[0-9]{3}")) {
+            throw new IllegalArgumentException(
+                    "Formato de placa inválido. Debe ser ABC-123."
+            );
+        }
+
+        this.valor = normalizada;
+    }
     public String getValor() {
         return valor;
     }
