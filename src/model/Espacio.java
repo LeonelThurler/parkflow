@@ -6,8 +6,10 @@ public class Espacio {
 
     public Espacio(String id) {
         this.id = id;
-        this.placaOcupante = null;
+        this.placaOcupante = null;    // null representa libre y se instancia con nul por defecto
     }
+
+    /* Getters y setters ===================================*/
 
     public String getId() {
         return id;
@@ -16,6 +18,9 @@ public class Espacio {
     public Placa getPlacaOcupante() {
         return placaOcupante;
     }
+
+
+    /* Métodos ======================================*/
 
     public boolean estaLibre() {
         return placaOcupante==null;
