@@ -8,5 +8,7 @@ public class Main {
         System.out.println("Espacios: " + EstacionamientoJala.getEspacios().length);
         System.out.println("Espacios libres: " + EstacionamientoJala.contarEspaciosLibres());
         System.out.println("Movimientos: " + EstacionamientoJala.getMovimientos().size());
+
+        System.out.println("Primer espacio libre encontrado: " + EstacionamientoJala.buscarPrimerEspacioLibre().getId());
     }
 }
