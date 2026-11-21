@@ -58,4 +58,18 @@ public class Parqueadero {
         }
         return null;
     }
+
+    public Movimiento registrarEntrada(Placa placa) {
+        // validación posible
+
+        Espacio libre = buscarPrimerEspacioLibre();
+
+        libre.ocupar(placa);
+        contadorMovimientos++;
+        Movimiento nuevoMovimiento = new Movimiento(contadorMovimientos, placa, libre);
+        movimientos.add(nuevoMovimiento);
+
+        return nuevoMovimiento;
+
+    }
 }

@@ -21,7 +21,7 @@ public class Movimiento {
         this.activo = true;
     }
 
-    /* Getters y setters ================================*/
+/* Getters y setters ================================*/
 
     public int getNumero() {
         return numero;
