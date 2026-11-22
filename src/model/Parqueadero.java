@@ -7,10 +7,12 @@ public class Parqueadero {
 
     private Espacio[] espacios;                                 // array que contieene los 10 espacios
     private ArrayList<Movimiento> movimientos;                  // Maneja el historial de movimientos de la sesion
+    private int contadorMovimientos;
 
     public Parqueadero() {
         espacios = new Espacio[TOTAL_ESPACIOS];                // crea los 10 espacios con null (vacio)
         movimientos = new ArrayList<>();                       // se instancia sin movimiets
+        contadorMovimientos = 0;
 
         for (int i = 0; i < TOTAL_ESPACIOS; i++) {
             String id;
@@ -46,5 +48,31 @@ public class Parqueadero {
             }
         }
         return libres;
+    }
+
+    public Espacio buscarPrimerEspacioLibre () {      //Devuelve internamente el primer espacio que esta vacio
+        for (int i = 0; i < TOTAL_ESPACIOS; i++) {
+            if(espacios[i].estaLibre()) {
+                return espacios[i];
+            }
+        }
+        return null;
+    }
+
+    public Movimiento registrarEntrada(Placa placa) {
+        // validación posible
+
+        Espacio libre = buscarPrimerEspacioLibre();
+
+        if (libre == null) {
+            throw new ParqueaderoException("Parqueadero lleno. No hay espacios disponibles");
+        }
+
+        libre.ocupar(placa);
+        contadorMovimientos++;
+        Movimiento nuevoMovimiento = new Movimiento(contadorMovimientos, placa, libre);
+        movimientos.add(nuevoMovimiento);
+
+        return nuevoMovimiento;
     }
 }
