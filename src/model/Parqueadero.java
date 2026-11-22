@@ -64,12 +64,15 @@ public class Parqueadero {
 
         Espacio libre = buscarPrimerEspacioLibre();
 
+        if (libre == null) {
+            throw new ParqueaderoException("Parqueadero lleno. No hay espacios disponibles");
+        }
+
         libre.ocupar(placa);
         contadorMovimientos++;
         Movimiento nuevoMovimiento = new Movimiento(contadorMovimientos, placa, libre);
         movimientos.add(nuevoMovimiento);
 
         return nuevoMovimiento;
-
     }
 }
