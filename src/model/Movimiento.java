@@ -21,6 +21,8 @@ public class Movimiento {
         this.activo = true;
     }
 
+/* Getters y setters ================================*/
+
     public int getNumero() {
         return numero;
     }
@@ -40,6 +42,9 @@ public class Movimiento {
     public String getHoraSalida() {
         return horaSalida;
     }
+
+
+    /* Métodos ========================================*/
 
     public boolean estaActivo() {
         return activo;
