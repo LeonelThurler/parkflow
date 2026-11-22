@@ -11,6 +11,9 @@ public class Placa {
         this.valor = texto.trim().toUpperCase();
     }
 
+
+    /* Getters y setters ====================================*/
+
     public String getValor() {
         return valor;
     }
@@ -18,6 +21,9 @@ public class Placa {
     public boolean esIgualA(Placa otra) {
         return this.valor.equals(otra.getValor());
     }
+
+
+    /* Metodos ================================================*/
 
     public String toString() {
         return valor;
