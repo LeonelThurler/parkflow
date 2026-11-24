@@ -39,6 +39,26 @@ public class Parqueadero {
         }
         return false;
     }
+    public String registrarSalidaConConfirmacion(String codigoPlaca) {
+        if (codigoPlaca == null || codigoPlaca.trim().isEmpty()) {
+            return "Placa inválida.";
+        }
+        String placaBuscada = codigoPlaca.trim().toUpperCase(java.util.Locale.ROOT);
+
+        for (Movimiento m : movimientos) {
+            if (m.estaActivo() && m.getPlaca() != null
+                    && m.getPlaca().toString().equalsIgnoreCase(placaBuscada)) {
+                m.registrarSalida();
+                String idEspacio = (m.getEspacio() != null) ? m.getEspacio().getId() : "desconocido";
+                if (m.getEspacio() != null) {
+                    m.getEspacio().liberar();
+                }
+                return "Salida registrada para placa " + m.getPlaca().toString()
+                        + ". Espacio liberado: " + idEspacio;
+            }
+        }
+        return "No se encontró un movimiento activo para la placa " + placaBuscada + ".";
+    }
 
    public int contarEspaciosLibres() {
         int libres = 0;
