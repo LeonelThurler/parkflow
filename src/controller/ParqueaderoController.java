@@ -7,8 +7,9 @@ import model.Placa;
 import view.ConsolaView;
 
 public class ParqueaderoController {
-    private Parqueadero modelo;
-    private ConsolaView vista;
+
+    private final Parqueadero modelo;
+    private final ConsolaView vista;
 
     public ParqueaderoController(Parqueadero modelo, ConsolaView vista) {
         this.modelo = modelo;
@@ -19,10 +20,7 @@ public class ParqueaderoController {
         int opcion = -1;
 
         while (opcion != 0) {
-            vista.mostrarMenu(
-                modelo.contarEspaciosLibres(),
-                Parqueadero.TOTAL_ESPACIOS
-            );
+            vista.mostrarMenu(modelo.contarEspaciosLibres(), Parqueadero.TOTAL_ESPACIOS);
             opcion = vista.leerOpcion();
 
             switch (opcion) {
@@ -32,9 +30,7 @@ public class ParqueaderoController {
                 case 4 -> vista.mostrarMensaje("> Consultar ocupacion (pendiente HU10)");
                 case 5 -> vista.mostrarMensaje("> Consultar movimientos (pendiente HU11)");
                 case 0 -> vista.mostrarDespedida();
-                default -> vista.mostrarError(
-                    "Opcion invalida. Ingrese un numero del 0 al 5."
-                );
+                default -> vista.mostrarError("Opcion invalida. Ingrese un numero del 0 al 5.");
             }
 
             if (opcion != 0) {
@@ -43,17 +39,18 @@ public class ParqueaderoController {
         }
     }
 
+    // HU3: registra la entrada usando el metodo del modelo del companero
     private void registrarEntrada() {
+        String texto = vista.leerTexto("Ingrese la placa (ej. ABC-123): ");
+
         try {
-            Placa placa = new Placa(vista.leerPlaca());
+            Placa placa = new Placa(texto);
             Movimiento movimiento = modelo.registrarEntrada(placa);
-            vista.mostrarMensaje(
-                "Entrada registrada: " + placa.getValor()
-                + " en el espacio " + movimiento.getEspacio().getId()
-                + ". Movimiento: " + movimiento.getNumero()
-            );
-        } catch (IllegalArgumentException | ParqueaderoException error) {
-            vista.mostrarError(error.getMessage());
+
+            vista.mostrarMensaje("Entrada registrada: " + placa.getValor()
+                    + " -> espacio " + movimiento.getEspacio().getId());
+        } catch (IllegalArgumentException | ParqueaderoException e) {
+            vista.mostrarError(e.getMessage());
         }
     }
 }

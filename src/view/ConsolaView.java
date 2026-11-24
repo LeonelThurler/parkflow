@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class ConsolaView {
 
-    private Scanner sc = new Scanner(System.in);
+    private final Scanner sc = new Scanner(System.in);
 
     public void mostrarMenu(int libres, int capacidad) {
         System.out.println("""
@@ -12,23 +12,18 @@ public class ConsolaView {
                            P A R K F L O W
                     Control de ocupacion de parqueadero
                 ================================================
-                
+
                 Espacios libres: %d / %d
-                
+
                 1. Registrar entrada
                 2. Registrar salida
                 3. Consultar ubicacion de una placa
                 4. Consultar ocupacion
                 5. Consultar movimientos
                 0. Salir
-                
+
                 ------------------------------------------------""".formatted(libres, capacidad));
         System.out.print("Seleccione una opcion: ");
-    }
-
-    public String leerPlaca() {
-        System.out.print("Ingrese la placa (ABC-123): ");
-        return sc.nextLine();
     }
 
     public int leerOpcion() {
@@ -41,6 +36,11 @@ public class ConsolaView {
             // entrada vacia o no numerica: se informa como opcion invalida
         }
         return -1;
+    }
+
+    public String leerTexto(String mensaje) {
+        System.out.print(mensaje);
+        return sc.nextLine().trim();
     }
 
     public void mostrarMensaje(String msg) {
