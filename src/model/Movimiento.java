@@ -21,8 +21,6 @@ public class Movimiento {
         this.activo = true;
     }
 
-/* Getters y setters ================================*/
-
     public int getNumero() {
         return numero;
     }
@@ -43,14 +41,11 @@ public class Movimiento {
         return horaSalida;
     }
 
-
-    /* Métodos ========================================*/
-
     public boolean estaActivo() {
         return activo;
     }
 
-    public String getEstado () {
+    public String getEstado() {
         if (activo) {
             return "ACTIVO";
         } else {
@@ -58,9 +53,15 @@ public class Movimiento {
         }
     }
 
-    // La HU7 puede implementar aqui...
+    // HU7: registra la hora de salida y marca el movimiento como completado
+    public void registrarSalida() {
+        if (this.activo) {
+            this.horaSalida = obtenerHoraActual();
+            this.activo = false;
+        }
+    }
 
-    private  String obtenerHoraActual() {
+    private String obtenerHoraActual() {
         SimpleDateFormat formato = new SimpleDateFormat("HH:mm:ss");
         return formato.format(new Date());
     }

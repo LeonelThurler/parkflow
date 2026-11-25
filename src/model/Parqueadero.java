@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class Parqueadero {
     public static final int TOTAL_ESPACIOS = 10;
@@ -57,9 +58,9 @@ public class Parqueadero {
             if (movimiento.estaActivo()
                     && movimiento.getPlaca().esIgualA(placa)) {
                 throw new ParqueaderoException(
-                    "La placa " + placa.getValor()
-                    + " ya está estacionada en el espacio "
-                    + movimiento.getEspacio().getId() + "."
+                        "La placa " + placa.getValor()
+                                + " ya está estacionada en el espacio "
+                                + movimiento.getEspacio().getId() + "."
                 );
             }
         }
@@ -68,7 +69,7 @@ public class Parqueadero {
     public Movimiento registrarEntrada(Placa placa) {
         if (placa == null) {
             throw new IllegalArgumentException(
-                "La placa no puede ser nula."
+                    "La placa no puede ser nula."
             );
         }
 
@@ -77,16 +78,57 @@ public class Parqueadero {
         Espacio libre = buscarPrimerEspacioLibre();
         if (libre == null) {
             throw new ParqueaderoException(
-                "Parqueadero lleno. No hay espacios disponibles."
+                    "Parqueadero lleno. No hay espacios disponibles."
             );
         }
 
         libre.ocupar(placa);
         contadorMovimientos++;
         Movimiento nuevoMovimiento =
-            new Movimiento(contadorMovimientos, placa, libre);
+                new Movimiento(contadorMovimientos, placa, libre);
         movimientos.add(nuevoMovimiento);
 
         return nuevoMovimiento;
+    }
+
+    public boolean registrarSalida(String codigoPlaca) {
+        if (codigoPlaca == null) {
+            return false;
+        }
+        String placaBuscada = codigoPlaca.trim().toUpperCase(Locale.ROOT);
+
+        for (int i = 0; i < movimientos.size(); i++) {
+            Movimiento m = movimientos.get(i);
+            if (m.estaActivo() && m.getPlaca() != null
+                    && m.getPlaca().toString().equalsIgnoreCase(placaBuscada)) {
+                m.registrarSalida();
+                if (m.getEspacio() != null) {
+                    m.getEspacio().liberar();
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public String registrarSalidaConConfirmacion(String codigoPlaca) {
+        if (codigoPlaca == null || codigoPlaca.trim().isEmpty()) {
+            return "Placa inválida.";
+        }
+        String placaBuscada = codigoPlaca.trim().toUpperCase(Locale.ROOT);
+
+        for (Movimiento m : movimientos) {
+            if (m.estaActivo() && m.getPlaca() != null
+                    && m.getPlaca().toString().equalsIgnoreCase(placaBuscada)) {
+                m.registrarSalida();
+                String idEspacio = (m.getEspacio() != null) ? m.getEspacio().getId() : "desconocido";
+                if (m.getEspacio() != null) {
+                    m.getEspacio().liberar();
+                }
+                return "Salida registrada para placa " + m.getPlaca().toString()
+                        + ". Espacio liberado: " + idEspacio;
+            }
+        }
+        return "No se encontró un movimiento activo para la placa " + placaBuscada + ".";
     }
 }

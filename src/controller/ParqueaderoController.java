@@ -25,7 +25,7 @@ public class ParqueaderoController {
 
             switch (opcion) {
                 case 1 -> registrarEntrada();
-                case 2 -> vista.mostrarMensaje("> Registrar salida (pendiente HU7)");
+                case 2 -> registrarSalida();
                 case 3 -> vista.mostrarMensaje("> Consultar ubicacion (pendiente HU9)");
                 case 4 -> vista.mostrarMensaje("> Consultar ocupacion (pendiente HU10)");
                 case 5 -> vista.mostrarMensaje("> Consultar movimientos (pendiente HU11)");
@@ -37,6 +37,12 @@ public class ParqueaderoController {
                 vista.esperarEnter();
             }
         }
+    }
+
+    private void registrarSalida() {
+        String texto = vista.leerTexto("Ingrese la placa a retirar: ");
+        String resultado = modelo.registrarSalidaConConfirmacion(texto);
+        vista.mostrarMensaje(resultado);
     }
 
     // HU3: registra la entrada usando el metodo del modelo del companero
