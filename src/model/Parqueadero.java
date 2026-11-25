@@ -60,7 +60,8 @@ public class Parqueadero {
                 throw new ParqueaderoException(
                         "La placa " + placa.getValor()
                                 + " ya está estacionada en el espacio "
-                                + movimiento.getEspacio().getId() + "."
+                                + movimiento.getEspacio().getId() + ".\n"
+                                + "No se registró ningun movimiento"
                 );
             }
         }
@@ -78,7 +79,7 @@ public class Parqueadero {
         Espacio libre = buscarPrimerEspacioLibre();
         if (libre == null) {
             throw new ParqueaderoException(
-                    "Parqueadero lleno. No hay espacios disponibles."
+                    "⚠️ Parqueadero lleno. No hay espacios disponibles"
             );
         }
 
@@ -91,7 +92,7 @@ public class Parqueadero {
         return nuevoMovimiento;
     }
 
-    public boolean registrarSalida(String codigoPlaca) {
+    /*public boolean registrarSalida(String codigoPlaca) {
         if (codigoPlaca == null) {
             return false;
         }
@@ -109,7 +110,7 @@ public class Parqueadero {
             }
         }
         return false;
-    }
+    }*/
 
     public String registrarSalidaConConfirmacion(String codigoPlaca) {
         if (codigoPlaca == null || codigoPlaca.trim().isEmpty()) {
@@ -125,8 +126,11 @@ public class Parqueadero {
                 if (m.getEspacio() != null) {
                     m.getEspacio().liberar();
                 }
-                return "Salida registrada para placa " + m.getPlaca().toString()
-                        + ". Espacio liberado: " + idEspacio;
+                return "✔ Salida registrada\n"
+                        + "  Placa:   " + m.getPlaca() + "\n"
+                        + "  Espacio: " + idEspacio + " (ahora libre)\n"
+                        + "  Entrada: " + m.getHoraEntrada() + "\n"
+                        + "  Salida:  " + m.getHoraSalida();
             }
         }
         return "No se encontró un movimiento activo para la placa " + placaBuscada + ".";
