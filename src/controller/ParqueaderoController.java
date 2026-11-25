@@ -53,8 +53,7 @@ public class ParqueaderoController {
             Placa placa = new Placa(texto);
             Movimiento movimiento = modelo.registrarEntrada(placa);
 
-            vista.mostrarMensaje("Entrada registrada: " + placa.getValor()
-                    + " -> espacio " + movimiento.getEspacio().getId());
+            vista.mostrarEntrada(movimiento);
         } catch (IllegalArgumentException | ParqueaderoException e) {
             vista.mostrarError(e.getMessage());
         }
