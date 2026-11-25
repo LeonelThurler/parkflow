@@ -1,5 +1,7 @@
 package view;
 
+import model.Movimiento;
+
 import java.util.Scanner;
 
 public class ConsolaView {
@@ -58,5 +60,14 @@ public class ConsolaView {
 
     public void mostrarDespedida() {
         System.out.println("\nSesion finalizada. Los datos se descartaron.");
+    }
+
+    public void mostrarEntrada(Movimiento movimiento) {
+        String texto = "✓ Entrada registrada:\n"
+                + "  Placa:   " + movimiento.getPlaca() + "\n"
+                + "  Espacio: " + movimiento.getEspacio().getId() + "\n"
+                + "  Hora:    " + movimiento.getHoraEntrada();
+
+        mostrarMensaje(texto);
     }
 }
