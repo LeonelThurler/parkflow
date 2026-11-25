@@ -1,12 +1,12 @@
+import controller.ParqueaderoController;
 import model.Parqueadero;
+import view.ConsolaView;
 
 public class Main {
     public static void main(String[] args) {
-
-        Parqueadero EstacionamientoJala = new Parqueadero();
-
-        System.out.println("Espacios: " + EstacionamientoJala.getEspacios().length);
-        System.out.println("Espacios libres: " + EstacionamientoJala.contarEspaciosLibres());
-        System.out.println("Movimientos: " + EstacionamientoJala.getMovimientos().size());
+        Parqueadero modelo = new Parqueadero();
+        ConsolaView vista = new ConsolaView();
+        ParqueaderoController controlador = new ParqueaderoController(modelo, vista);
+        controlador.iniciar();
     }
 }

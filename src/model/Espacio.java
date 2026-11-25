@@ -18,13 +18,11 @@ public class Espacio {
     }
 
     public boolean estaLibre() {
-        return placaOcupante==null;
+        return placaOcupante == null;
     }
-    
+
     public void ocupar(Placa placa) {
-        if (estaLibre()) {
-            this.placaOcupante = placa;
-        }
+        this.placaOcupante = placa;
     }
 
     public void liberar() {
