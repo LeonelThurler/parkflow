@@ -85,27 +85,15 @@ public class Parqueadero {
     }
 
 
-    public String registrarSalidaConConfirmacion(String codigoPlaca) {
-        if (codigoPlaca == null || codigoPlaca.trim().isEmpty()) {
-            return "Placa inválida.";
+    public Movimiento registrarSalida(Placa placa) {
+        Movimiento verificarPlaca = buscarMovimiento(placa);
+        if (verificarPlaca == null) {
+            throw new ParqueaderoException("La placa " + placa + " no se encuentra en el parqueadero");
         }
-        String placaBuscada = codigoPlaca.trim().toUpperCase(Locale.ROOT);
 
-        for (Movimiento m : movimientos) {
-            if (m.estaActivo() && m.getPlaca() != null
-                    && m.getPlaca().toString().equalsIgnoreCase(placaBuscada)) {
-                m.registrarSalida();
-                String idEspacio = (m.getEspacio() != null) ? m.getEspacio().getId() : "desconocido";
-                if (m.getEspacio() != null) {
-                    m.getEspacio().liberar();
-                }
-                return "✔ Salida registrada\n"
-                        + "  Placa:   " + m.getPlaca() + "\n"
-                        + "  Espacio: " + idEspacio + " (ahora libre)\n"
-                        + "  Entrada: " + m.getHoraEntrada() + "\n"
-                        + "  Salida:  " + m.getHoraSalida();
-            }
-        }
-        return "No se encontró un movimiento activo para la placa " + placaBuscada + ".";
+        verificarPlaca.registrarSalida();
+        verificarPlaca.getEspacio().liberar();
+
+        return verificarPlaca;
     }
 }
