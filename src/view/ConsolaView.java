@@ -47,6 +47,10 @@ public class ConsolaView {
         return sc.nextLine().trim();
     }
 
+    public String leerTextoCancelable(String mensaje) {
+        return leerTexto(mensaje + " (0 para volver al menu): ");
+    }
+
     public boolean esCancelacion(String texto) {
         return OPCION_CANCELAR.equals(texto);
     }
