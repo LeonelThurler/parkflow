@@ -40,7 +40,13 @@ public class ParqueaderoController {
     }
 
     private void registrarSalida() {
-        String texto = vista.leerTexto("Ingrese la placa a retirar: ");
+        String texto = vista.leerTexto("Ingrese la placa a retirar (0 para volver al menu): ");
+
+        if (vista.esCancelacion(texto)) {
+            vista.mostrarCancelacion();
+            return;
+        }
+
         try {
             Placa placa = new Placa(texto);
             Movimiento movimiento = modelo.registrarSalida(placa);
@@ -51,7 +57,12 @@ public class ParqueaderoController {
     }
 
     private void registrarEntrada() {
-        String texto = vista.leerTexto("Ingrese la placa (ej. ABC-123): ");
+        String texto = vista.leerTexto("Ingrese la placa (ej. ABC-123) o 0 para volver al menu: ");
+
+        if (vista.esCancelacion(texto)) {
+            vista.mostrarCancelacion();
+            return;
+        }
 
         try {
             Placa placa = new Placa(texto);

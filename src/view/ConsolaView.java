@@ -6,6 +6,8 @@ import java.util.Scanner;
 
 public class ConsolaView {
 
+    public static final String OPCION_CANCELAR = "0";
+
     private final Scanner sc = new Scanner(System.in);
 
     public void mostrarMenu(int libres, int capacidad) {
@@ -43,6 +45,14 @@ public class ConsolaView {
     public String leerTexto(String mensaje) {
         System.out.print(mensaje);
         return sc.nextLine().trim();
+    }
+
+    public boolean esCancelacion(String texto) {
+        return OPCION_CANCELAR.equals(texto);
+    }
+
+    public void mostrarCancelacion() {
+        mostrarMensaje("Operacion cancelada. No se modifico ningun dato.");
     }
 
     public void mostrarMensaje(String msg) {
