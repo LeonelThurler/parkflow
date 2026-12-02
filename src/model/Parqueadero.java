@@ -53,28 +53,21 @@ public class Parqueadero {
         return null;
     }
 
-    public void validarEntradaNoDuplicada(Placa placa) {
-        for (Movimiento movimiento : movimientos) {
-            if (movimiento.estaActivo()
-                    && movimiento.getPlaca().esIgualA(placa)) {
-                throw new ParqueaderoException(
-                        "La placa " + placa.getValor()
-                                + " ya está estacionada en el espacio "
-                                + movimiento.getEspacio().getId() + ".\n"
-                                + "No se registró ningun movimiento"
-                );
+    public Movimiento buscarMovimiento(Placa placa){
+        for (Movimiento movimiento: movimientos){
+            if (movimiento.estaActivo() && movimiento.getPlaca().esIgualA(placa)) {
+                return movimiento;
             }
         }
+        return null;
     }
 
     public Movimiento registrarEntrada(Placa placa) {
-        if (placa == null) {
-            throw new IllegalArgumentException(
-                    "La placa no puede ser nula."
-            );
+        Movimiento verificarDobleEntrada = buscarMovimiento(placa);
+        if (verificarDobleEntrada != null) {
+            throw new ParqueaderoException("La placa "+ placa + " ya esta registrada en el espacio " +
+                    verificarDobleEntrada.getEspacio().getId()+ "\nNo se registró ningun movimiento"  );
         }
-
-        validarEntradaNoDuplicada(placa);
 
         Espacio libre = buscarPrimerEspacioLibre();
         if (libre == null) {
@@ -85,32 +78,12 @@ public class Parqueadero {
 
         libre.ocupar(placa);
         contadorMovimientos++;
-        Movimiento nuevoMovimiento =
-                new Movimiento(contadorMovimientos, placa, libre);
+        Movimiento nuevoMovimiento = new Movimiento(contadorMovimientos, placa, libre);
         movimientos.add(nuevoMovimiento);
 
         return nuevoMovimiento;
     }
 
-    /*public boolean registrarSalida(String codigoPlaca) {
-        if (codigoPlaca == null) {
-            return false;
-        }
-        String placaBuscada = codigoPlaca.trim().toUpperCase(Locale.ROOT);
-
-        for (int i = 0; i < movimientos.size(); i++) {
-            Movimiento m = movimientos.get(i);
-            if (m.estaActivo() && m.getPlaca() != null
-                    && m.getPlaca().toString().equalsIgnoreCase(placaBuscada)) {
-                m.registrarSalida();
-                if (m.getEspacio() != null) {
-                    m.getEspacio().liberar();
-                }
-                return true;
-            }
-        }
-        return false;
-    }*/
 
     public String registrarSalidaConConfirmacion(String codigoPlaca) {
         if (codigoPlaca == null || codigoPlaca.trim().isEmpty()) {
