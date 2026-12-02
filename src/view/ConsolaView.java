@@ -70,4 +70,14 @@ public class ConsolaView {
 
         mostrarMensaje(texto);
     }
+
+    public void mostrarSalida(Movimiento movimiento) {
+        String texto = "✓ Salida registrada:\n"
+                + "  Placa:   " + movimiento.getPlaca() + "\n"
+                + "  Espacio: " + movimiento.getEspacio().getId() + " (ahora libre)\n"
+                + "  Entrada: " + movimiento.getHoraEntrada() + "\n"
+                + "  Salida:  " + movimiento.getHoraSalida();
+
+        mostrarMensaje(texto);
+    }
 }

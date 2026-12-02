@@ -41,11 +41,15 @@ public class ParqueaderoController {
 
     private void registrarSalida() {
         String texto = vista.leerTexto("Ingrese la placa a retirar: ");
-        String resultado = modelo.registrarSalidaConConfirmacion(texto);
-        vista.mostrarMensaje(resultado);
+        try {
+            Placa placa = new Placa(texto);
+            Movimiento movimiento = modelo.registrarSalida(placa);
+            vista.mostrarSalida(movimiento);
+        } catch (IllegalArgumentException | ParqueaderoException e) {
+            vista.mostrarError(e.getMessage());
+        }
     }
 
-    // HU3: registra la entrada usando el metodo del modelo del companero
     private void registrarEntrada() {
         String texto = vista.leerTexto("Ingrese la placa (ej. ABC-123): ");
 
