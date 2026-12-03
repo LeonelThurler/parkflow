@@ -26,7 +26,7 @@ public class ParqueaderoController {
             switch (opcion) {
                 case 1 -> registrarEntrada();
                 case 2 -> registrarSalida();
-                case 3 -> vista.mostrarMensaje("> Consultar ubicacion (pendiente HU9)");
+                case 3 -> consultadeubicacion();
                 case 4 -> vista.mostrarMensaje("> Consultar ocupacion (pendiente HU10)");
                 case 5 -> vista.mostrarMensaje("> Consultar movimientos (pendiente HU11)");
                 case 0 -> vista.mostrarDespedida();
@@ -62,4 +62,19 @@ public class ParqueaderoController {
             vista.mostrarError(e.getMessage());
         }
     }
+     private void consultadeubicacion(){
+        String texto = vista.leerTexto("ingrese la placa que desea buscar: ");
+         try {
+             Placa placa = new Placa(texto);
+             Movimiento movimiento = modelo.buscarMovimiento(placa);
+
+             if (movimiento != null) {
+                 vista.mostrarubicacion(placa, movimiento.getEspacio());
+             } else {
+                 vista.mostrarubicacion(placa, null);
+             }
+         } catch (IllegalArgumentException e) {
+             vista.mostrarError(e.getMessage());
+         }
+     }
 }
