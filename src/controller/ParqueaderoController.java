@@ -26,7 +26,7 @@ public class ParqueaderoController {
             switch (opcion) {
                 case 1 -> registrarEntrada();
                 case 2 -> registrarSalida();
-                case 3 -> consultadeubicacion();
+                case 3 -> consultaDeUbicacion();
                 case 4 -> vista.mostrarMensaje("> Consultar ocupacion (pendiente HU10)");
                 case 5 -> vista.mostrarMensaje("> Consultar movimientos (pendiente HU11)");
                 case 0 -> vista.mostrarDespedida();
@@ -64,7 +64,7 @@ public class ParqueaderoController {
     }
 
 
-     private void consultadeubicacion() {
+     private void consultaDeUbicacion() {
         String texto = vista.leerTexto("ingrese la placa que desea buscar: ");
          try {
              Placa placa = new Placa(texto);
