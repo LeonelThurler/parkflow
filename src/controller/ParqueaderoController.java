@@ -62,7 +62,9 @@ public class ParqueaderoController {
             vista.mostrarError(e.getMessage());
         }
     }
-     private void consultadeubicacion(){
+
+
+     private void consultadeubicacion() {
         String texto = vista.leerTexto("ingrese la placa que desea buscar: ");
          try {
              Placa placa = new Placa(texto);
@@ -77,4 +79,5 @@ public class ParqueaderoController {
              vista.mostrarError(e.getMessage());
          }
      }
+
 }
