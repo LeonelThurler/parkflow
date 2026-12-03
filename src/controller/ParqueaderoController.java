@@ -73,8 +73,17 @@ public class ParqueaderoController {
             vista.mostrarError(e.getMessage());
         }
     }
-     private void consultadeubicacion(){
-        String texto = vista.leerTexto("ingrese la placa que desea buscar: ");
+     private void consultadeubicacion() {
+
+         String texto = vista.leerTextoCancelable("ingrese la placa que desea buscar");
+
+         if (vista.esCancelacion(texto)) {
+             vista.mostrarCancelacion();
+             return;
+         }
+
+
+
          try {
              Placa placa = new Placa(texto);
              Movimiento movimiento = modelo.buscarMovimiento(placa);
