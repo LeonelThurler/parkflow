@@ -3,7 +3,7 @@ package view;
 import model.Movimiento;
 
 import java.util.Scanner;
-
+import java.util.ArrayList;
 public class ConsolaView {
 
     private final Scanner sc = new Scanner(System.in);
@@ -80,4 +80,24 @@ public class ConsolaView {
 
         mostrarMensaje(texto);
     }
+    public void mostrarMovimientos(ArrayList<Movimiento> movimientos) {
+        if (movimientos.isEmpty()) {
+            mostrarMensaje("No hay movimientos registrados en esta sesion.");
+            return;
+        }
+
+        System.out.println("\nMovimientos de la sesion:");
+
+        for (Movimiento movimiento : movimientos) {
+            System.out.println("\nEstado: " + movimiento.getEstado());
+            System.out.println("Placa: " + movimiento.getPlaca());
+            System.out.println("Espacio: " + movimiento.getEspacio().getId());
+            System.out.println("Entrada: " + movimiento.getHoraEntrada());
+
+            if (!movimiento.estaActivo()) {
+                System.out.println("Salida: " + movimiento.getHoraSalida());
+            }
+        }
+    }
+
 }
