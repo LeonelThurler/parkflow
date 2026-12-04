@@ -3,7 +3,7 @@ import model.Espacio;
 import model.Movimiento;
 
 import java.util.Scanner;
-
+import java.util.ArrayList;
 public class ConsolaView {
 
     private final Scanner sc = new Scanner(System.in);
@@ -80,22 +80,24 @@ public class ConsolaView {
 
         mostrarMensaje(texto);
     }
-    public void mostrarOcupacion(Espacio[] espacios, int libres) {
-        System.out.println("\nOcupacion del parqueadero:");
-
-        for (Espacio espacio : espacios) {
-            if (espacio.estaLibre()) {
-                System.out.println(espacio.getId() + ": Libre");
-            } else {
-                System.out.println(espacio.getId() + ": Ocupado - Placa: "
-                        + espacio.getPlacaOcupante());
-            }
+    public void mostrarMovimientos(ArrayList<Movimiento> movimientos) {
+        if (movimientos.isEmpty()) {
+            mostrarMensaje("No hay movimientos registrados en esta sesion.");
+            return;
         }
 
-        int ocupados = espacios.length - libres;
+        System.out.println("\nMovimientos de la sesion:");
 
-        System.out.println("\nEspacios libres: " + libres);
-        System.out.println("Espacios ocupados: " + ocupados);
+        for (Movimiento movimiento : movimientos) {
+            System.out.println("\nEstado: " + movimiento.getEstado());
+            System.out.println("Placa: " + movimiento.getPlaca());
+            System.out.println("Espacio: " + movimiento.getEspacio().getId());
+            System.out.println("Entrada: " + movimiento.getHoraEntrada());
+
+            if (!movimiento.estaActivo()) {
+                System.out.println("Salida: " + movimiento.getHoraSalida());
+            }
+        }
     }
 
 }
