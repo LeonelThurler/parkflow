@@ -27,8 +27,11 @@ public class ParqueaderoController {
                 case 1 -> registrarEntrada();
                 case 2 -> registrarSalida();
                 case 3 -> vista.mostrarMensaje("> Consultar ubicacion (pendiente HU9)");
-                case 4 -> vista.mostrarMensaje("> Consultar ocupacion (pendiente HU10)");
-                case 5 -> vista.mostrarMovimientos(modelo.getMovimientos());
+                case 4 -> vista.mostrarOcupacion(
+                        modelo.getEspacios(),
+                        modelo.contarEspaciosLibres()
+                );
+                case 5 -> vista.mostrarMensaje("> Consultar movimientos (pendiente HU11)");
                 case 0 -> vista.mostrarDespedida();
                 default -> vista.mostrarError("Opcion invalida. Ingrese un numero del 0 al 5.");
             }
