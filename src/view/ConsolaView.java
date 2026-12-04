@@ -1,5 +1,5 @@
 package view;
-
+import model.Espacio;
 import model.Movimiento;
 
 import java.util.Scanner;
