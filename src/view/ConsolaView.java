@@ -1,5 +1,5 @@
 package view;
-
+import model.Espacio;
 import model.Movimiento;
 
 import java.util.Scanner;
@@ -80,4 +80,22 @@ public class ConsolaView {
 
         mostrarMensaje(texto);
     }
+    public void mostrarOcupacion(Espacio[] espacios, int libres) {
+        System.out.println("\nOcupacion del parqueadero:");
+
+        for (Espacio espacio : espacios) {
+            if (espacio.estaLibre()) {
+                System.out.println(espacio.getId() + ": Libre");
+            } else {
+                System.out.println(espacio.getId() + ": Ocupado - Placa: "
+                        + espacio.getPlacaOcupante());
+            }
+        }
+
+        int ocupados = espacios.length - libres;
+
+        System.out.println("\nEspacios libres: " + libres);
+        System.out.println("Espacios ocupados: " + ocupados);
+    }
+
 }
