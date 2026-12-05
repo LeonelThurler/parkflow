@@ -1,7 +1,6 @@
 package view;
 import model.Espacio;
 import model.Movimiento;
-import model.Espacio;
 import java.util.Scanner;
 import java.util.ArrayList;
 import model.Placa;
@@ -132,8 +131,7 @@ public class ConsolaView {
                 System.out.println("Salida: " + movimiento.getHoraSalida());
             }
         }
-
-        }
+    }
 
     public void mostrarubicacion(Placa placa, Espacio espacio) {
         if (espacio != null) {
