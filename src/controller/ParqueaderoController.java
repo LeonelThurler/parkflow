@@ -26,9 +26,12 @@ public class ParqueaderoController {
             switch (opcion) {
                 case 1 -> registrarEntrada();
                 case 2 -> registrarSalida();
-                case 3 -> consultaDeUbicacion();
-                case 4 -> vista.mostrarMensaje("> Consultar ocupacion (pendiente HU10)");
-                case 5 -> vista.mostrarMensaje("> Consultar movimientos (pendiente HU11)");
+                case 3 -> vista.mostrarMensaje("> Consultar ubicacion (pendiente HU9)");
+                case 4 -> vista.mostrarOcupacion(
+                        modelo.getEspacios(),
+                        modelo.contarEspaciosLibres()
+                );
+                case 5 -> vista.mostrarMovimientos(modelo.getMovimientos());
                 case 0 -> vista.mostrarDespedida();
                 default -> vista.mostrarError("Opcion invalida. Ingrese un numero del 0 al 5.");
             }
@@ -62,22 +65,4 @@ public class ParqueaderoController {
             vista.mostrarError(e.getMessage());
         }
     }
-
-
-     private void consultaDeUbicacion() {
-        String texto = vista.leerTexto("ingrese la placa que desea buscar: ");
-         try {
-             Placa placa = new Placa(texto);
-             Movimiento movimiento = modelo.buscarMovimiento(placa);
-
-             if (movimiento != null) {
-                 vista.mostrarubicacion(placa, movimiento.getEspacio());
-             } else {
-                 vista.mostrarubicacion(placa, null);
-             }
-         } catch (IllegalArgumentException e) {
-             vista.mostrarError(e.getMessage());
-         }
-     }
-
 }
