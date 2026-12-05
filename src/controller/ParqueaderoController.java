@@ -31,7 +31,7 @@ public class ParqueaderoController {
                         modelo.getEspacios(),
                         modelo.contarEspaciosLibres()
                 );
-                case 5 -> vista.mostrarMensaje("> Consultar movimientos (pendiente HU11)");
+                case 5 -> vista.mostrarMovimientos(modelo.getMovimientos());
                 case 0 -> vista.mostrarDespedida();
                 default -> vista.mostrarError("Opcion invalida. Ingrese un numero del 0 al 5.");
             }
