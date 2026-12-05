@@ -53,6 +53,7 @@ public class Parqueadero {
         return null;
     }
 
+    //hu9 ya estaba puesto
     public Movimiento buscarMovimiento(Placa placa){
         for (Movimiento movimiento: movimientos){
             if (movimiento.estaActivo() && movimiento.getPlaca().esIgualA(placa)) {

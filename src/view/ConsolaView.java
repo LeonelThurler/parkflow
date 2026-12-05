@@ -1,9 +1,10 @@
 package view;
 import model.Espacio;
 import model.Movimiento;
-
+import model.Espacio;
 import java.util.Scanner;
 import java.util.ArrayList;
+import model.Placa;
 
 public class ConsolaView {
 
@@ -120,7 +121,18 @@ public class ConsolaView {
 
         }
 
-
-
-
+    public void mostrarubicacion(Placa placa, Espacio espacio) {
+        if (espacio != null) {
+            String texto = "Ubicacion del vehiculo encontrada:\n"
+                    + "  Placa:   " + placa + "\n"
+                    + "  Espacio: " + espacio.getId();
+            mostrarMensaje(texto);
+        }else {
+            mostrarMensaje("La placa " + placa + " no tiene entrada activa vuelva a intentar por favor.");
+        }
     }
+
+
+
+
+}
