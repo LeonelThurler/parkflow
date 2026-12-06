@@ -43,7 +43,13 @@ public class ParqueaderoController {
     }
 
     private void consultaDeUbicacion() {
-        String texto = vista.leerTexto("ingrese la placa que desea buscar: ");
+        String texto = vista.leerTextoCancelable("Ingrese la placa que desea buscar");
+
+        if (vista.esCancelacion(texto)) {
+            vista.mostrarCancelacion();
+            return;
+        }
+
         try {
             Placa placa = new Placa(texto);
             Movimiento movimiento = modelo.buscarMovimiento(placa);
@@ -60,7 +66,13 @@ public class ParqueaderoController {
 
 
     private void registrarSalida() {
-        String texto = vista.leerTexto("Ingrese la placa a retirar: ");
+        String texto = vista.leerTextoCancelable("Ingrese la placa a retirar");
+
+        if (vista.esCancelacion(texto)) {
+            vista.mostrarCancelacion();
+            return;
+        }
+
         try {
             Placa placa = new Placa(texto);
             Movimiento movimiento = modelo.registrarSalida(placa);
@@ -71,7 +83,12 @@ public class ParqueaderoController {
     }
 
     private void registrarEntrada() {
-        String texto = vista.leerTexto("Ingrese la placa (ej. ABC-123): ");
+        String texto = vista.leerTextoCancelable("Ingrese la placa (ej. ABC-123)");
+
+        if (vista.esCancelacion(texto)) {
+            vista.mostrarCancelacion();
+            return;
+        }
 
         try {
             Placa placa = new Placa(texto);

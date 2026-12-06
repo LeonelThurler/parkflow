@@ -1,12 +1,13 @@
 package view;
 import model.Espacio;
 import model.Movimiento;
-import model.Espacio;
 import java.util.Scanner;
 import java.util.ArrayList;
 import model.Placa;
 
 public class ConsolaView {
+
+    public static final String OPCION_CANCELAR = "0";
 
     private final Scanner sc = new Scanner(System.in);
 
@@ -45,6 +46,18 @@ public class ConsolaView {
     public String leerTexto(String mensaje) {
         System.out.print(mensaje);
         return sc.nextLine().trim();
+    }
+
+    public String leerTextoCancelable(String mensaje) {
+        return leerTexto(mensaje + " (0 para volver al menu): ");
+    }
+
+    public boolean esCancelacion(String texto) {
+        return OPCION_CANCELAR.equals(texto);
+    }
+
+    public void mostrarCancelacion() {
+        mostrarMensaje("Operacion cancelada. No se modifico ningun dato.");
     }
 
     public void mostrarMensaje(String msg) {
@@ -118,8 +131,7 @@ public class ConsolaView {
                 System.out.println("Salida: " + movimiento.getHoraSalida());
             }
         }
-
-        }
+    }
 
     public void mostrarubicacion(Placa placa, Espacio espacio) {
         if (espacio != null) {
