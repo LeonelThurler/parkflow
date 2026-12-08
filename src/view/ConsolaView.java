@@ -1,10 +1,13 @@
 package view;
-
+import model.Espacio;
 import model.Movimiento;
-
 import java.util.Scanner;
+import java.util.ArrayList;
+import model.Placa;
 
 public class ConsolaView {
+
+    public static final String OPCION_CANCELAR = "0";
 
     private final Scanner sc = new Scanner(System.in);
 
@@ -45,6 +48,18 @@ public class ConsolaView {
         return sc.nextLine().trim();
     }
 
+    public String leerTextoCancelable(String mensaje) {
+        return leerTexto(mensaje + " (0 para volver al menu): ");
+    }
+
+    public boolean esCancelacion(String texto) {
+        return OPCION_CANCELAR.equals(texto);
+    }
+
+    public void mostrarCancelacion() {
+        mostrarMensaje("Operacion cancelada. No se modifico ningun dato.");
+    }
+
     public void mostrarMensaje(String msg) {
         System.out.println("\n" + msg + "\n");
     }
@@ -70,4 +85,66 @@ public class ConsolaView {
 
         mostrarMensaje(texto);
     }
+
+    public void mostrarSalida(Movimiento movimiento) {
+        String texto = "✓ Salida registrada:\n"
+                + "  Placa:   " + movimiento.getPlaca() + "\n"
+                + "  Espacio: " + movimiento.getEspacio().getId() + " (ahora libre)\n"
+                + "  Entrada: " + movimiento.getHoraEntrada() + "\n"
+                + "  Salida:  " + movimiento.getHoraSalida();
+
+        mostrarMensaje(texto);
+    }
+    public void mostrarOcupacion(Espacio[] espacios, int libres) {
+        System.out.println("\nOcupacion del parqueadero:");
+
+        for (Espacio espacio : espacios) {
+            if (espacio.estaLibre()) {
+                System.out.println(espacio.getId() + ": Libre");
+            } else {
+                System.out.println(espacio.getId() + ": Ocupado - Placa: "
+                        + espacio.getPlacaOcupante());
+            }
+        }
+
+        int ocupados = espacios.length - libres;
+
+        System.out.println("\nEspacios libres: " + libres);
+        System.out.println("Espacios ocupados: " + ocupados);
+    }
+
+    public void mostrarMovimientos(ArrayList<Movimiento> movimientos) {
+        if (movimientos.isEmpty()) {
+            mostrarMensaje("No hay movimientos registrados en esta sesion.");
+            return;
+        }
+
+        System.out.println("\nMovimientos de la sesion:");
+
+        for (Movimiento movimiento : movimientos) {
+            System.out.println("\nEstado: " + movimiento.getEstado());
+            System.out.println("Placa: " + movimiento.getPlaca());
+            System.out.println("Espacio: " + movimiento.getEspacio().getId());
+            System.out.println("Entrada: " + movimiento.getHoraEntrada());
+
+            if (!movimiento.estaActivo()) {
+                System.out.println("Salida: " + movimiento.getHoraSalida());
+            }
+        }
+    }
+
+    public void mostrarubicacion(Placa placa, Espacio espacio) {
+        if (espacio != null) {
+            String texto = "Ubicacion del vehiculo encontrada:\n"
+                    + "  Placa:   " + placa + "\n"
+                    + "  Espacio: " + espacio.getId();
+            mostrarMensaje(texto);
+        }else {
+            mostrarMensaje("La placa " + placa + " no tiene entrada activa vuelva a intentar por favor.");
+        }
+    }
+
+
+
+
 }
