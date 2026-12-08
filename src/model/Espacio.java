@@ -21,10 +21,18 @@ public class Espacio {
         return placaOcupante == null;
     }
 
+    /**
+     * Asigna un vehículo al espacio marcándolo como ocupado.
+     *
+     * @param placa la placa del vehículo que ocupa el espacio.
+     */
     public void ocupar(Placa placa) {
         this.placaOcupante = placa;
     }
 
+    /**
+     * Libera el espacio eliminando la referencia a la placa ocupante.
+     */
     public void liberar() {
         this.placaOcupante = null;
     }
