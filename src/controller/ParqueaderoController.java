@@ -42,6 +42,10 @@ public class ParqueaderoController {
         }
     }
 
+    /**
+     * Solicita al usuario una placa vehicular y consulta su ubicación actual en el modelo.
+     * Maneja la cancelación de la operación y muestra mensajes de error si la placa no es válida.
+     */
     private void consultaDeUbicacion() {
         String texto = vista.leerTextoCancelable("Ingrese la placa que desea buscar");
 
@@ -65,6 +69,10 @@ public class ParqueaderoController {
     }
 
 
+    /**
+     * Solicita la placa de un vehículo y registra su salida en el parqueadero.
+     * Gestiona la cancelación del flujo y muestra el detalle de la salida o el error correspondiente.
+     */
     private void registrarSalida() {
         String texto = vista.leerTextoCancelable("Ingrese la placa a retirar");
 

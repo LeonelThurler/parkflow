@@ -86,6 +86,11 @@ public class ConsolaView {
         mostrarMensaje(texto);
     }
 
+    /**
+     * Formatea y muestra en pantalla el resumen de la salida de un vehículo.
+     *
+     * @param movimiento el {@link Movimiento} con los datos de placa, espacio y horarios registrados.
+     */
     public void mostrarSalida(Movimiento movimiento) {
         String texto = "✓ Salida registrada:\n"
                 + "  Placa:   " + movimiento.getPlaca() + "\n"
@@ -95,6 +100,7 @@ public class ConsolaView {
 
         mostrarMensaje(texto);
     }
+
     public void mostrarOcupacion(Espacio[] espacios, int libres) {
         System.out.println("\nOcupacion del parqueadero:");
 
@@ -112,6 +118,7 @@ public class ConsolaView {
         System.out.println("\nEspacios libres: " + libres);
         System.out.println("Espacios ocupados: " + ocupados);
     }
+
 
     public void mostrarMovimientos(ArrayList<Movimiento> movimientos) {
         if (movimientos.isEmpty()) {
@@ -133,6 +140,13 @@ public class ConsolaView {
         }
     }
 
+    /**
+     * Muestra en pantalla el espacio asignado a una placa si se encontró una entrada activa,
+     * o un mensaje indicando que no cuenta con un registro activo.
+     *
+     * @param placa   la placa del vehículo consultado.
+     * @param espacio el {@link Espacio} ocupado actualmente, o {@code null} si no tiene entrada activa.
+     */
     public void mostrarubicacion(Placa placa, Espacio espacio) {
         if (espacio != null) {
             String texto = "Ubicacion del vehiculo encontrada:\n"

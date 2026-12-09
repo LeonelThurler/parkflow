@@ -53,7 +53,14 @@ public class Parqueadero {
         return null;
     }
 
-    //hu9 ya estaba puesto
+
+
+    /**
+     * Busca el movimiento activo correspondiente a una placa específica.
+     *
+     * @param placa la placa del vehículo que se desea localizar.
+     * @return el {@link Movimiento} activo asociado a la placa, o {@code null} si no se encuentra ninguno.
+     */
     public Movimiento buscarMovimiento(Placa placa){
         for (Movimiento movimiento: movimientos){
             if (movimiento.estaActivo() && movimiento.getPlaca().esIgualA(placa)) {
@@ -86,6 +93,13 @@ public class Parqueadero {
     }
 
 
+    /**
+     * Registra la salida de un vehículo del parqueadero, cierra su movimiento activo y libera su espacio.
+     *
+     * @param placa la placa del vehículo que solicita la salida.
+     * @return el {@link Movimiento} actualizado con la hora de salida registrada.
+     * @throws ParqueaderoException si la placa no tiene un movimiento activo en el parqueadero.
+     */
     public Movimiento registrarSalida(Placa placa) {
         Movimiento verificarPlaca = buscarMovimiento(placa);
         if (verificarPlaca == null) {

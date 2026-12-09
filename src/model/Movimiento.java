@@ -53,7 +53,9 @@ public class Movimiento {
         }
     }
 
-    // HU7: registra la hora de salida y marca el movimiento como completado
+    /**
+     * Registra la hora de salida del movimiento y lo marca como inactivo si actualmente está activo.
+     */
     public void registrarSalida() {
         if (this.activo) {
             this.horaSalida = obtenerHoraActual();
