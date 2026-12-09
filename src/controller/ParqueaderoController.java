@@ -44,67 +44,80 @@ public class ParqueaderoController {
 
     /**
      * Solicita al usuario una placa vehicular y consulta su ubicación actual en el modelo.
-     * Maneja la cancelación de la operación y muestra mensajes de error si la placa no es válida.
+     * Repite la consulta hasta que el usuario ingrese 0 para volver al menú.
+     * Muestra mensajes de error si la placa no es válida o no tiene entrada activa.
      */
     private void consultaDeUbicacion() {
-        String texto = vista.leerTextoCancelable("Ingrese la placa que desea buscar");
+        while (true) {
+            String texto = vista.leerTextoCancelable("Ingrese la placa que desea buscar");
 
-        if (vista.esCancelacion(texto)) {
-            vista.mostrarCancelacion();
-            return;
-        }
-
-        try {
-            Placa placa = new Placa(texto);
-            Movimiento movimiento = modelo.buscarMovimiento(placa);
-
-            if (movimiento != null) {
-                vista.mostrarubicacion(placa, movimiento.getEspacio());
-            } else {
-                vista.mostrarubicacion(placa, null);
+            if (vista.esCancelacion(texto)) {
+                vista.mostrarCancelacion();
+                return;
             }
-        } catch (IllegalArgumentException e) {
-            vista.mostrarError(e.getMessage());
+
+            try {
+                Placa placa = new Placa(texto);
+                Movimiento movimiento = modelo.buscarMovimiento(placa);
+
+                if (movimiento != null) {
+                    vista.mostrarubicacion(placa, movimiento.getEspacio());
+                } else {
+                    vista.mostrarubicacion(placa, null);
+                }
+            } catch (IllegalArgumentException e) {
+                vista.mostrarError(e.getMessage());
+            }
         }
     }
 
 
     /**
      * Solicita la placa de un vehículo y registra su salida en el parqueadero.
-     * Gestiona la cancelación del flujo y muestra el detalle de la salida o el error correspondiente.
+     * Repite la operación hasta que el usuario ingrese 0 para volver al menú.
+     * Muestra el detalle de la salida o el error correspondiente.
      */
     private void registrarSalida() {
-        String texto = vista.leerTextoCancelable("Ingrese la placa a retirar");
+        while (true) {
+            String texto = vista.leerTextoCancelable("Ingrese la placa a retirar");
 
-        if (vista.esCancelacion(texto)) {
-            vista.mostrarCancelacion();
-            return;
-        }
+            if (vista.esCancelacion(texto)) {
+                vista.mostrarCancelacion();
+                return;
+            }
 
-        try {
-            Placa placa = new Placa(texto);
-            Movimiento movimiento = modelo.registrarSalida(placa);
-            vista.mostrarSalida(movimiento);
-        } catch (IllegalArgumentException | ParqueaderoException e) {
-            vista.mostrarError(e.getMessage());
+            try {
+                Placa placa = new Placa(texto);
+                Movimiento movimiento = modelo.registrarSalida(placa);
+                vista.mostrarSalida(movimiento);
+            } catch (IllegalArgumentException | ParqueaderoException e) {
+                vista.mostrarError(e.getMessage());
+            }
         }
     }
 
+    /**
+     * Solicita la placa de un vehículo y registra su entrada en el parqueadero.
+     * Repite la operación hasta que el usuario ingrese 0 para volver al menú.
+     * Muestra el detalle de la entrada o el error correspondiente.
+     */
     private void registrarEntrada() {
-        String texto = vista.leerTextoCancelable("Ingrese la placa (ej. ABC-123)");
+        while (true) {
+            String texto = vista.leerTextoCancelable("Ingrese la placa (ej. ABC-123)");
 
-        if (vista.esCancelacion(texto)) {
-            vista.mostrarCancelacion();
-            return;
-        }
+            if (vista.esCancelacion(texto)) {
+                vista.mostrarCancelacion();
+                return;
+            }
 
-        try {
-            Placa placa = new Placa(texto);
-            Movimiento movimiento = modelo.registrarEntrada(placa);
+            try {
+                Placa placa = new Placa(texto);
+                Movimiento movimiento = modelo.registrarEntrada(placa);
 
-            vista.mostrarEntrada(movimiento);
-        } catch (IllegalArgumentException | ParqueaderoException e) {
-            vista.mostrarError(e.getMessage());
+                vista.mostrarEntrada(movimiento);
+            } catch (IllegalArgumentException | ParqueaderoException e) {
+                vista.mostrarError(e.getMessage());
+            }
         }
     }
 }
