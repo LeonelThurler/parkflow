@@ -16,6 +16,11 @@ public class ParqueaderoController {
         this.vista = vista;
     }
 
+    /**
+     * Inicia el ciclo principal de la aplicación. Muestra el menú, lee la opción
+     * del usuario y ejecuta la operación correspondiente hasta que se ingrese
+     * {@code 0}, momento en el que se cierra la sesión.
+     */
     public void iniciar() {
         int opcion = -1;
 

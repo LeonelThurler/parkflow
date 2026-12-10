@@ -5,12 +5,23 @@ import java.util.Scanner;
 import java.util.ArrayList;
 import model.Placa;
 
+/**
+ * Vista de consola de ParkFlow. Se encarga de mostrar el menú y los mensajes
+ * al usuario, así como de leer los datos que ingresa por teclado.
+ */
 public class ConsolaView {
 
     public static final String OPCION_CANCELAR = "0";
 
     private final Scanner sc = new Scanner(System.in);
 
+    /**
+     * Muestra en pantalla el menú principal de la aplicación con la cantidad
+     * de espacios libres y la capacidad total del parqueadero.
+     *
+     * @param libres    cantidad de espacios disponibles en este momento.
+     * @param capacidad capacidad total de espacios del parqueadero.
+     */
     public void mostrarMenu(int libres, int capacidad) {
         System.out.println("""
                 ================================================
@@ -31,6 +42,12 @@ public class ConsolaView {
         System.out.print("Seleccione una opcion: ");
     }
 
+    /**
+     * Lee por consola la opción seleccionada por el usuario en el menú principal.
+     *
+     * @return el número de opción ingresado si está entre 0 y 5; {@code -1} si la
+     *         entrada está vacía, no es numérica o está fuera de ese rango.
+     */
     public int leerOpcion() {
         try {
             int opcion = Integer.parseInt(sc.nextLine().trim());
@@ -43,36 +60,81 @@ public class ConsolaView {
         return -1;
     }
 
+    /**
+     * Muestra un mensaje por consola y lee la línea de texto que ingrese el usuario,
+     * eliminando los espacios en blanco de los extremos.
+     *
+     * @param mensaje texto que se muestra como indicación antes de leer.
+     * @return el texto ingresado por el usuario, sin espacios al inicio ni al final.
+     */
     public String leerTexto(String mensaje) {
         System.out.print(mensaje);
         return sc.nextLine().trim();
     }
 
+    /**
+     * Lee un texto agregando al mensaje la indicación de que {@code 0} permite
+     * cancelar la operación y volver al menú principal.
+     *
+     * @param mensaje indicación principal que se muestra al usuario.
+     * @return el texto ingresado por el usuario, sin espacios al inicio ni al final.
+     */
     public String leerTextoCancelable(String mensaje) {
         return leerTexto(mensaje + " (0 para volver al menu): ");
     }
 
+    /**
+     * Indica si el texto ingresado corresponde a la opción de cancelar ({@code 0}),
+     * con la que el usuario vuelve al menú principal.
+     *
+     * @param texto texto ingresado por el usuario.
+     * @return {@code true} si el texto es igual a {@link #OPCION_CANCELAR}; {@code false} en caso contrario.
+     */
     public boolean esCancelacion(String texto) {
         return OPCION_CANCELAR.equals(texto);
     }
 
+    /**
+     * Muestra el mensaje de confirmación de que la operación fue cancelada
+     * y que no se modificó ningún dato.
+     */
     public void mostrarCancelacion() {
         mostrarMensaje("Operacion cancelada. No se modifico ningun dato.");
     }
 
+    /**
+     * Muestra un mensaje informativo por consola, rodeado de líneas en blanco
+     * para separarlo visualmente de la salida anterior.
+     *
+     * @param msg mensaje que se desea mostrar.
+     */
     public void mostrarMensaje(String msg) {
         System.out.println("\n" + msg + "\n");
     }
 
+    /**
+     * Muestra por consola un mensaje de error, identificado con el prefijo
+     * {@code [Error]} y separado por líneas en blanco.
+     *
+     * @param msg descripción del error que se desea mostrar.
+     */
     public void mostrarError(String msg) {
         System.out.println("\n[Error] " + msg + "\n");
     }
 
+    /**
+     * Pausa la ejecución hasta que el usuario presione ENTER, para que pueda
+     * leer el resultado de una operación antes de volver al menú principal.
+     */
     public void esperarEnter() {
         System.out.print("Presione ENTER para volver al menu");
         sc.nextLine();
     }
 
+    /**
+     * Muestra el mensaje de despedida al finalizar la sesión, indicando que
+     * los datos registrados fueron descartados.
+     */
     public void mostrarDespedida() {
         System.out.println("\nSesion finalizada. Los datos se descartaron.");
     }
