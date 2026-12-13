@@ -1,7 +1,6 @@
 package model;
 
 import java.util.ArrayList;
-import java.util.Locale;
 
 /**
  * Modelo principal de ParkFlow. Administra los espacios del parqueadero (P01 a P10)
@@ -85,16 +84,14 @@ public class Parqueadero {
         return null;
     }
 
-
-
     /**
      * Busca el movimiento activo correspondiente a una placa específica.
      *
      * @param placa la placa del vehículo que se desea localizar.
      * @return el {@link Movimiento} activo asociado a la placa, o {@code null} si no se encuentra ninguno.
      */
-    public Movimiento buscarMovimiento(Placa placa){
-        for (Movimiento movimiento: movimientos){
+    public Movimiento buscarMovimiento(Placa placa) {
+        for (Movimiento movimiento : movimientos) {
             if (movimiento.estaActivo() && movimiento.getPlaca().esIgualA(placa)) {
                 return movimiento;
             }
@@ -113,8 +110,8 @@ public class Parqueadero {
     public Movimiento registrarEntrada(Placa placa) {
         Movimiento verificarDobleEntrada = buscarMovimiento(placa);
         if (verificarDobleEntrada != null) {
-            throw new ParqueaderoException("La placa "+ placa + " ya esta registrada en el espacio " +
-                    verificarDobleEntrada.getEspacio().getId()+ "\nNo se registró ningun movimiento"  );
+            throw new ParqueaderoException("La placa " + placa + " ya esta registrada en el espacio " +
+                    verificarDobleEntrada.getEspacio().getId()+ "\nNo se registró ningun movimiento");
         }
 
         Espacio libre = buscarPrimerEspacioLibre();
@@ -131,7 +128,6 @@ public class Parqueadero {
 
         return nuevoMovimiento;
     }
-
 
     /**
      * Registra la salida de un vehículo del parqueadero, cierra su movimiento activo y libera su espacio.
