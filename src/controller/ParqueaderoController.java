@@ -76,9 +76,9 @@ public class ParqueaderoController {
                 Movimiento movimiento = modelo.buscarMovimiento(placa);
 
                 if (movimiento != null) {
-                    vista.mostrarubicacion(placa, movimiento.getEspacio());
+                    vista.mostrarUbicacion(placa, movimiento.getEspacio());
                 } else {
-                    vista.mostrarubicacion(placa, null);
+                    vista.mostrarUbicacion(placa, null);
                 }
             } catch (IllegalArgumentException e) {
                 vista.mostrarError(e.getMessage());
