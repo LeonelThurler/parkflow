@@ -229,7 +229,7 @@ public class ConsolaView {
      * @param placa   la placa del vehículo consultado.
      * @param espacio el {@link Espacio} ocupado actualmente, o {@code null} si no tiene entrada activa.
      */
-    public void mostrarubicacion(Placa placa, Espacio espacio) {
+    public void mostrarUbicacion(Placa placa, Espacio espacio) {
         if (espacio != null) {
             String texto = "Ubicacion del vehiculo encontrada:\n"
                     + "  Placa:   " + placa + "\n"
