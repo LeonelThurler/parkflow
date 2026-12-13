@@ -235,12 +235,8 @@ public class ConsolaView {
                     + "  Placa:   " + placa + "\n"
                     + "  Espacio: " + espacio.getId();
             mostrarMensaje(texto);
-        }else {
+        } else {
             mostrarMensaje("La placa " + placa + " no tiene entrada activa vuelva a intentar por favor.");
         }
     }
-
-
-
-
 }
