@@ -85,8 +85,7 @@ public class ParqueaderoController {
             }
         }
     }
-
-
+    
     /**
      * Solicita la placa de un vehículo y registra su salida en el parqueadero.
      * Repite la operación hasta que el usuario ingrese 0 para volver al menú.
