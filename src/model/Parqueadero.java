@@ -16,7 +16,6 @@ public class Parqueadero {
 
     private Espacio[] espacios;
     private ArrayList<Movimiento> movimientos;
-    private int contadorMovimientos;
 
     /**
      * Crea un parqueadero con todos sus espacios libres (P01 a P10) y sin movimientos registrados.
@@ -24,7 +23,6 @@ public class Parqueadero {
     public Parqueadero() {
         espacios = new Espacio[TOTAL_ESPACIOS];
         movimientos = new ArrayList<>();
-        contadorMovimientos = 0;
 
         for (int i = 0; i < TOTAL_ESPACIOS; i++) {
             String id;
@@ -122,8 +120,7 @@ public class Parqueadero {
         }
 
         libre.ocupar(placa);
-        contadorMovimientos++;
-        Movimiento nuevoMovimiento = new Movimiento(contadorMovimientos, placa, libre);
+        Movimiento nuevoMovimiento = new Movimiento(placa, libre);
         movimientos.add(nuevoMovimiento);
 
         return nuevoMovimiento;
