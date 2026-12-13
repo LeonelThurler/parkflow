@@ -76,17 +76,16 @@ public class ParqueaderoController {
                 Movimiento movimiento = modelo.buscarMovimiento(placa);
 
                 if (movimiento != null) {
-                    vista.mostrarubicacion(placa, movimiento.getEspacio());
+                    vista.mostrarUbicacion(placa, movimiento.getEspacio());
                 } else {
-                    vista.mostrarubicacion(placa, null);
+                    vista.mostrarUbicacion(placa, null);
                 }
             } catch (IllegalArgumentException e) {
                 vista.mostrarError(e.getMessage());
             }
         }
     }
-
-
+    
     /**
      * Solicita la placa de un vehículo y registra su salida en el parqueadero.
      * Repite la operación hasta que el usuario ingrese 0 para volver al menú.

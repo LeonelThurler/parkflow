@@ -1,4 +1,5 @@
 package model;
+import java.util.Locale;
 
 /**
  * Representa la placa de un vehículo. Garantiza que su valor siempre esté normalizado
@@ -20,7 +21,7 @@ public class Placa {
             );
         }
 
-        String normalizada = texto.trim().toUpperCase(java.util.Locale.ROOT);
+        String normalizada = texto.trim().toUpperCase(Locale.ROOT);
 
         if (!normalizada.matches("[A-Z]{3}-[0-9]{3}")) {
             throw new IllegalArgumentException(
