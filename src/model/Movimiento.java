@@ -9,7 +9,6 @@ import java.util.Date;
  */
 public class Movimiento {
 
-    private int numero;
     private Placa placa;
     private Espacio espacio;
     private String horaEntrada;
@@ -19,26 +18,15 @@ public class Movimiento {
     /**
      * Crea un movimiento activo con la hora de entrada actual.
      *
-     * @param numero  número consecutivo del movimiento dentro de la sesión.
      * @param placa   placa del vehículo que ingresa.
      * @param espacio espacio que se le asignó al vehículo.
      */
-    public Movimiento(int numero, Placa placa, Espacio espacio) {
-        this.numero = numero;
+    public Movimiento(Placa placa, Espacio espacio) {
         this.placa = placa;
         this.espacio = espacio;
         this.horaEntrada = obtenerHoraActual();
         this.horaSalida = "";
         this.activo = true;
-    }
-
-    /**
-     * Devuelve el número consecutivo del movimiento.
-     *
-     * @return el número del movimiento dentro de la sesión.
-     */
-    public int getNumero() {
-        return numero;
     }
 
     /**
