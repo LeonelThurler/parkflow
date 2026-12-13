@@ -6,11 +6,21 @@ import model.ParqueaderoException;
 import model.Placa;
 import view.ConsolaView;
 
+/**
+ * Controlador de ParkFlow. Conecta la vista con el modelo: muestra el menú,
+ * interpreta la opción elegida y ejecuta la operación correspondiente.
+ */
 public class ParqueaderoController {
 
     private final Parqueadero modelo;
     private final ConsolaView vista;
 
+    /**
+     * Crea un controlador que usa el modelo y la vista indicados.
+     *
+     * @param modelo el {@link Parqueadero} que contiene los datos y las reglas del negocio.
+     * @param vista  la {@link ConsolaView} con la que se interactúa con el usuario.
+     */
     public ParqueaderoController(Parqueadero modelo, ConsolaView vista) {
         this.modelo = modelo;
         this.vista = vista;

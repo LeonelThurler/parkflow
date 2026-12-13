@@ -11,6 +11,9 @@ import model.Placa;
  */
 public class ConsolaView {
 
+    /**
+     * Texto que ingresa el usuario para cancelar una operación y volver al menú principal.
+     */
     public static final String OPCION_CANCELAR = "0";
 
     private final Scanner sc = new Scanner(System.in);
@@ -139,6 +142,11 @@ public class ConsolaView {
         System.out.println("\nSesion finalizada. Los datos se descartaron.");
     }
 
+    /**
+     * Formatea y muestra en pantalla el resumen de la entrada de un vehículo.
+     *
+     * @param movimiento el {@link Movimiento} con los datos de placa, espacio y hora de entrada registrados.
+     */
     public void mostrarEntrada(Movimiento movimiento) {
         String texto = "✓ Entrada registrada:\n"
                 + "  Placa:   " + movimiento.getPlaca() + "\n"
@@ -163,6 +171,13 @@ public class ConsolaView {
         mostrarMensaje(texto);
     }
 
+    /**
+     * Muestra el estado de cada espacio del parqueadero (libre u ocupado, con su placa)
+     * y los totales de espacios libres y ocupados.
+     *
+     * @param espacios arreglo con todos los espacios del parqueadero.
+     * @param libres   cantidad de espacios libres en este momento.
+     */
     public void mostrarOcupacion(Espacio[] espacios, int libres) {
         System.out.println("\nOcupacion del parqueadero:");
 
@@ -181,7 +196,12 @@ public class ConsolaView {
         System.out.println("Espacios ocupados: " + ocupados);
     }
 
-
+    /**
+     * Muestra los movimientos de la sesión con su estado, placa, espacio y horas.
+     * Si no hay movimientos, informa que no hay registros.
+     *
+     * @param movimientos lista de movimientos de la sesión.
+     */
     public void mostrarMovimientos(ArrayList<Movimiento> movimientos) {
         if (movimientos.isEmpty()) {
             mostrarMensaje("No hay movimientos registrados en esta sesion.");
