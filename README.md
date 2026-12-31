@@ -124,14 +124,6 @@ src/
 - **Calidad:** documentación con Javadoc, métodos pequeños, nombres en camelCase y refactors aplicados durante los sprints.
 - **Metodología:** Scrum, con historias de usuario trabajadas en ramas y fusionadas mediante merge requests (commits y merges visibles en el historial).
 
-## Integrantes
-
-Equipo **Codezilla** – Grupo 3:
-
-- Franco Leonel Thurler.
-- Fernando Haziel Quispe Valverde.
-- Luis David Méndez Pérez.
-- Luz María José Bustillo.
 
 ## Requisitos
 
@@ -187,11 +179,7 @@ La versión `v1.0.0` corresponde a la entrega final del proyecto y está identif
 
 ## Documentación adicional
 
-El proyecto se desarrolló originalmente en el repositorio de la cursada en GitLab (equipo 3, Codezilla), donde están los requisitos, las decisiones de diseño, el seguimiento de sprints y las evidencias:
-
-- Repositorio original: https://gitlab.com/jala-university1/cohort-8/ES.CSSD-113.GA.T2.26.M3/SB/capstone/team3/capstone-parkflow
-- Wiki del proyecto: https://gitlab.com/jala-university1/cohort-8/ES.CSSD-113.GA.T2.26.M3/SB/capstone/team3/capstone-parkflow/-/wikis/home
-
+El proyecto se desarrolló originalmente en el repositorio de la cursada en GitLab donde están los requisitos, las decisiones de diseño, el seguimiento de sprints y las evidencias.
 Esta copia en GitHub es la versión pública de portfolio; este README resume lo necesario para entender y ejecutar el proyecto.
 
 ## Alcance y limitaciones
